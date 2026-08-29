@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Automatizador de currículo responsivo com preparação para integração com IA.">
+  <title>CV Forge — Automatizador de Currículo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">CF</span><span>Currículo FORGE</span></div>
+    <button id="themeToggle" class="ghost-button" type="button" aria-label="Alternar tema">☼</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">AUTOMATIZADOR DE CURRÍCULO</p>
+        <h1>Monte um currículo profissional sem complicação.</h1>
+        <p class="hero-text">Preencha seus dados, acompanhe a prévia em tempo real e prepare o conteúdo para uma futura integração com IA.</p>
+      </div>
+      <div class="hero-badge"><span></span>Responsivo</div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <div><p class="panel-kicker">01 · DADOS</p><h2>Informações do candidato</h2></div>
+          <button id="loadExample" class="secondary-button" type="button">Carregar exemplo</button>
+        </div>
+
+        <form id="resumeForm">
+          <div class="form-grid">
+            <label class="field full"><span>Nome completo</span><input id="fullName" type="text" placeholder="Ex.: José Roberto" required></label>
+            <label class="field"><span>Cargo desejado</span><input id="targetRole" type="text" placeholder="Ex.: Desenvolvedor Web"></label>
+            <label class="field"><span>E-mail</span><input id="email" type="email" placeholder="voce@email.com"></label>
+            <label class="field"><span>Telefone</span><input id="phone" type="tel" placeholder="(31) 99999-9999"></label>
+            <label class="field"><span>Localização</span><input id="location" type="text" placeholder="Belo Horizonte - MG"></label>
+            <label class="field"><span>LinkedIn</span><input id="linkedin" type="url" placeholder="https://linkedin.com/in/seu-perfil"></label>
+            <label class="field"><span>GitHub / Portfólio</span><input id="portfolio" type="url" placeholder="https://github.com/seuusuario"></label>
+            <label class="field full"><span>Sobre mim</span><textarea id="summary" rows="5" placeholder="Descreva sua trajetória, objetivos e principais pontos fortes."></textarea></label>
+            <label class="field full"><span>Experiência</span><textarea id="experience" rows="6" placeholder="Cargo — Empresa — Período&#10;Principais atividades e resultados."></textarea></label>
+            <label class="field full"><span>Formação</span><textarea id="education" rows="5" placeholder="Curso — Instituição — Ano"></textarea></label>
+            <label class="field full"><span>Habilidades</span><input id="skills" type="text" placeholder="HTML, CSS, JavaScript, Git, GitHub"><small>Separe as habilidades por vírgulas.</small></label>
+          </div>
+
+          <div class="ai-box">
+            <div>
+              <p class="panel-kicker">IA · OPCIONAL</p>
+              <h3>Preparar texto com IA</h3>
+              <p>O botão demonstra o fluxo. Para IA real, conecte o JavaScript a um backend ou serviço de IA.</p>
+            </div>
+            <button id="improveWithAI" class="primary-button" type="button">Melhorar texto</button>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-button" type="submit">Atualizar currículo</button>
+            <button id="clearForm" class="secondary-button" type="button">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-heading">
+          <div><p class="panel-kicker">02 · PRÉVIA</p><h2>Seu currículo</h2></div>
+          <button id="printResume" class="secondary-button" type="button">Imprimir / PDF</button>
+        </div>
+
+        <article class="resume-paper">
+          <header class="resume-header">
+            <div><h1 id="previewName">Seu Nome</h1><p id="previewRole">Cargo desejado</p></div>
+            <div id="previewContact" class="contact-list"><span>seu@email.com</span><span>(00) 00000-0000</span><span>Sua cidade - UF</span></div>
+          </header>
+          <div id="previewLinks" class="resume-links"></div>
+
+          <section class="resume-section"><h3>Perfil profissional</h3><p id="previewSummary">Preencha a seção “Sobre mim” para visualizar seu perfil aqui.</p></section>
+          <section class="resume-section"><h3>Experiência</h3><p id="previewExperience">Adicione suas experiências profissionais, projetos ou atividades relevantes.</p></section>
+          <section class="resume-section"><h3>Formação</h3><p id="previewEducation">Adicione sua formação acadêmica.</p></section>
+          <section class="resume-section"><h3>Habilidades</h3><div id="previewSkills" class="skills-list"></div></section>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><p>CF Forge · Projeto educacional em HTML, CSS e JavaScript · direitos autorais de José Roberto</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
